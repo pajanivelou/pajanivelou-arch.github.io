@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Pajanivelou | Regional Sales Manager & Carpenter</title>
+  <style>
+    :root{--bg:#f1f5f9;--text:#1f2937;--muted:#475569;--card:#ffffff;--accent:#0f4cff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+    /* top navigation (fixed) */
+    :root{--nav-height:64px}
+    .topnav{ position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; justify-content:center; padding:6px 0; background:transparent; }
+    .topnav .topnav-inner{ width:100%; max-width:1100px; padding:6px 12px; border-radius:12px; background:var(--card); box-shadow:0 6px 20px rgba(10,20,40,0.06); display:flex; align-items:center; }
+    .topnav .topnav-buttons{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .topnav .nav-link{ color:var(--text); text-decoration:none; display:inline-flex; align-items:center; justify-content:center; padding:8px 12px; border-radius:999px; font-weight:700; margin-right:6px; background:rgba(15,76,255,0.04); border:1px solid transparent; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+    .topnav .nav-link:hover{ background:rgba(15,76,255,0.12); }
+    .topnav .nav-link.active{ background:var(--accent); color:#ffffff; border-color:rgba(15,76,255,0.18); }
+    /* reserve space for fixed top nav via CSS var (JS updates var on load/resize) */
+    body{ padding-top: calc(var(--nav-height) + 28px); }
+
+    /* header: single card with vertical layout - image on top, content below */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .header-left { 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 100%;
+    }
+    .header-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .header-left h1 {
+      margin: 0 0 6px;
+      font-size: 2.1rem;
+      font-weight: 900;
+    }
+    .header-left p { margin: 4px 0; line-height: 1.6; font-size: 1rem; }
+    .header-photo-box {
+      width: 140px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-self: flex-start;
+    }
+    .header-photo-box img {
+      width: 140px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #e2e8f0;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+      padding: 11px;
+    }
+    /* hide old sidebar styles */
+    .sidebar { display: none; }
+    .section { margin-top: 8px; }
+    .section h2 { margin: 0 0 7px 0; font-size: 1.2rem; border-bottom: 2px solid #e6eef6; padding-bottom: 5px; }
+    .list { margin: 2px 0; padding-left: 20px; line-height: 1.5; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .gallery .image-card { background: var(--card); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.07); overflow: hidden; }
+    .gallery .image-card img { display: block; width: 100%; height: 200px; object-fit: cover; background: #e2e8f0; transition: transform .35s ease, box-shadow .35s ease; }
+    .gallery .image-card:hover img { transform: translateY(-4px) scale(1.01); }
+    .note { font-size: 0.95rem; color: var(--muted); }
+    .sidebar .card p { margin: 3px 0; }
+    .section p { margin: 5px 0; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; will-change: transform, opacity; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* back-to-top button */
+    #backToTop{position:fixed;right:18px;bottom:26px;background:var(--card);border-radius:50%;width:44px;height:44px;border:0;box-shadow:0 8px 24px rgba(0,0,0,0.12);display:none;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+    #backToTop.show{display:flex}
+
+    @media (max-width: 920px) {
+      .header { flex-direction: column; }
+      .header-left { flex-direction: column; }
+      .header-photo-box { width: 100%; height: auto; }
+      .sidebar { width: 100%; position:static; }
+      .topnav{ position:static; margin-bottom:10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav" aria-label="Primary navigation">
+    <div class="topnav-inner">
+      <div class="topnav-buttons" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#career" class="nav-link">Career</a>
+      <a href="#technical-skills" class="nav-link">Skills</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#duties" class="nav-link">Duties</a>
+      <a href="#professional-dev" class="nav-link">Development</a>
+      <a href="#education" class="nav-link">Education</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+    </div>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="header">
+      <div id="about" class="header-left card">
+        <div class="header-photo-box">
+          <img src="c:\Users\Hp\Downloads\pajanivelou.png" alt="PAJANIVELOU" loading="lazy" />
+        </div>
+        <div class="header-content">
+          <h1>PAJANIVELOU V</h1>
+          <p><strong>Carpenter | Woodwork Specialist | Interior Finishing Expert</strong></p>
+          <p>Highly skilled Carpenter with over 30 years of hands-on experience in carpentry, furniture installation, interior woodwork, and construction projects. Proven expertise in residential, commercial, and construction projects, with demonstrated ability to manage teams, ensure quality standards, and timely project completion while maintaining excellent organization growth.</p>
+          <p><strong>Email:</strong> Pajanivelou@gmail.com | <strong>Phone:</strong> +91 97862 12011</p>
+          <p><strong>Location:</strong> Puducherry, India</p>
+        </div>
+      </div>
+    </div>
+
+     <div id="Personal Details" class="section card">
+      <h2>Personal Information</h2>
+      <ul class="list">
+        <li><strong>Name:</strong> Pajanivelou V</li>
+        <li><strong>Date Of Birth:</strong> 04/07/1976</li>
+        <li><strong>Nationality:</strong> Indian</li>
+        <li><strong>Marital Status:</strong> Married</li>
+        <li><strong>Languages Spoken:</strong> Tamil, Hindi</li>
+      </ul>
+    </div>
+
+    
+
+    <div id="career" class="section card">
+      <h2>Career Objective</h2>
+      <p>Seeking a new challenging position as a carpenter, where I can utilize my knowledge, experience, and skills to benefit the organization and strive for excellence through continuous improvement. I aim to grow with the company and achieve my goal of success.</p>
+    </div>
+
+    <div id="technical-skills" class="section card">
+      <h2>Technical Skills</h2>
+      <ul class="list">
+        <li>Carpentry</li>
+        <li>Furniture Installation</li>
+        <li>Interior Wood Works</li>
+        <li>Optimum Works</li>
+        <li>Aluminum Works</li>
+        <li>Kitchen Furniture Works</li>
+        <li>Wood Design & Maintenance</li>
+        <li>Quality Workmanship</li>
+        <li>Time Management</li>
+      </ul>
+    </div>
+
+    <div id="experience" class="section card">
+      <h2>Work Experience</h2>
+      
+      <p><strong>BRM Co. – Dubai</strong> (2013 – 2022)</p>
+      <ul class="list">
+        <li>Performed construction works for residential and commercial projects</li>
+        <li>Installed kitchen furniture and cabinetry</li>
+        <li>Completed various renovation and installation works</li>
+        <li>Maintained quality and timely completion of projects</li>
+      </ul>
+      
+      <p><strong>Saleh Construction (LLC) – Dubai</strong> (1998 – 2007)</p>
+      <ul class="list">
+        <li>Worked as Carpenter/Furniture Carpenter</li>
+        <li>Executed interior woodwork and furniture projects</li>
+        <li>Designed and maintained wooden structures and furniture</li>
+      </ul>
+    </div>
+
+    <div id="duties" class="section card">
+      <h2>Duties & Responsibilities</h2>
+      <ul class="list">
+        <li>Internal wood works</li>
+        <li>Designing wood works and furniture</li>
+        <li>Maintenance of wood works and furniture</li>
+        <li>Wood works with intricate art design and precision</li>
+        <li>Expertise in gypsum and aluminium works</li>
+        <li>Ensuring work is completed in a timely and professional manner</li>
+      </ul>
+    </div>
+
+    <div id="professional-dev" class="section card">
+      <h2>Professional Development</h2>
+      <p><strong> </strong></p>
+      <ul class="list">
+        <li>30+ Years of Hands-on Experience in Carpentry and Woodwork
+Specialized in furniture installation, interior woodwork, and finishing.
+
+Expertise in Gypsum and Aluminium Works
+Extensive experience in residential and commercial projects.
+
+Quality Workmanship & Site Coordination
+Committed to safety standards, quality control, and timely project completion.
+
+Continuous Skill Enhancement
+Regularly updated knowledge of modern carpentry techniques and construction practices</li>
+      
+      </ul>
+    </div>
+
+    <div id="education" class="section card">
+      <h2>Education</h2>
+      <p>SSLC (Govt. High School, Puducherry)</p>
+    </div>
+
+    <div id="gallery" class="section card">
+      <h2>Portfolio Gallery</h2>
+      <p class="note">Showcasing excellence in carpentry, furniture installation, interior finishing, gypsum works, and aluminium fabrication across residential and commercial projects</p>
+      <div class="gallery">
+        <div class="image-card"><img src="c:\Users\Hp\Downloads\image 1.jpeg" alt="Wood door project 1" loading="lazy" /></div>
+        <div class="image-card"><img src="c:\Users\Hp\Downloads\image 2.jpeg" alt="Wood door project 2" loading="lazy" /></div>
+        <div class="image-card"><img src="c:\Users\Hp\Downloads\image 3.jpeg" alt="Wood furniture project" loading="lazy" /></div>
+        <div class="image-card"><img src="c:\Users\Hp\Downloads\image 4.jpeg" alt="Kitchen furniture installation 1" loading="lazy" /></div>
+        <div class="image-card"><img src="c:\Users\Hp\Downloads\image 5.jpeg" alt="Kitchen furniture installation 2" loading="lazy" /></div>
+        <div class="image-card"><img src="c:\Users\Hp\Downloads\image 6.jpeg" alt="Interior woodwork project 1" loading="lazy" /></div>
+        <div class="image-card"><img src="https://imagecdn.99acres.com/microsite/wp-content/blogs.dir/6161/files/2023/05/Orange-finish.jpg" alt="Interior woodwork project 2" loading="lazy" /></div>
+        <div class="image-card"><img src="https://th.bing.com/th/id/OIP.g19fKYOTxzE6dZdnIWNTewHaHa?w=205&h=205&c=7&r=0&o=7&dpr=1.9&pid=1.7&rm=3" alt="Gypsum works project 1" loading="lazy" /></div>
+        <div class="image-card"><img src="c:\Users\Hp\Downloads\image 7.jpeg" alt="Custom furniture design 1" loading="lazy" /></div>
+        <div class="image-card"><img src="c:\Users\Hp\Downloads\image 8.jpeg" alt="Custom furniture design 2" loading="lazy" /></div>
+        <div class="image-card"><img src="c:\Users\Hp\Downloads\image 9.jpeg" alt="Construction project 1" loading="lazy" /></div>
+        <div class="image-card"><img src="https://th.bing.com/th/id/OIP.ZTGpdTM65PGdLFgxVLE-CAHaJ4?w=186&h=248&c=7&r=0&o=7&dpr=1.9&pid=1.7&rm=3" alt="Wood door project 2" loading="lazy" /></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const nav = document.querySelector('.topnav');
+      function navHeight(){ return nav ? nav.offsetHeight : 64; }
+      function updateNavVar(){ document.documentElement.style.setProperty('--nav-height', navHeight() + 'px'); }
+      updateNavVar(); window.addEventListener('resize', updateNavVar);
+
+      // reveal observer
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      },{root:null,rootMargin:'0px 0px -10% 0px',threshold:0.12});
+
+      const reveals = Array.from(document.querySelectorAll('.card, .gallery img, .section'));
+      reveals.forEach((el,i)=>{
+        el.classList.add('reveal');
+        el.style.transitionDelay = (i * 80) + 'ms';
+        observer.observe(el);
+      });
+
+      // scrollspy with offset
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sectionObserver = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            const id = entry.target.id;
+            navLinks.forEach(l=> l.classList.toggle('active', l.getAttribute('href') === '#'+id));
+          }
+        });
+      },{root:null, rootMargin: `-${navHeight()}px 0px -40% 0px`, threshold:0});
+
+      navLinks.forEach(link=>{
+        const target = document.querySelector(link.getAttribute('href'));
+        if(target) sectionObserver.observe(target);
+        link.addEventListener('click', function(e){
+          e.preventDefault();
+          const t = document.querySelector(this.getAttribute('href'));
+          if(!t) return;
+          const y = t.getBoundingClientRect().top + window.pageYOffset - navHeight() - 8;
+          window.scrollTo({top: y, behavior:'smooth'});
+        });
+      });
+
+      // back-to-top
+      const back = document.createElement('button');
+      back.id = 'backToTop';
+      back.title = 'Back to top';
+      back.innerHTML = '↑';
+      document.body.appendChild(back);
+      back.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+      window.addEventListener('scroll', ()=>{ back.classList.toggle('show', window.scrollY > 300); });
+
+      // equalize header-left min-height (capped)
+      function equalizeHeader(){
+        const left = document.querySelector('.header-left.card');
+        const sidebar = document.querySelector('.sidebar');
+        if(!left || !sidebar) return;
+        if(window.innerWidth <= 920){ left.style.minHeight = ''; return; }
+        const sidebarH = sidebar.offsetHeight;
+        const leftH = left.offsetHeight;
+        if(sidebarH > leftH){
+          const cap = 600;
+          const newH = Math.min(sidebarH, cap);
+          left.style.minHeight = newH + 'px';
+        } else {
+          left.style.minHeight = '';
+        }
+      }
+
+      window.addEventListener('load', ()=>{ updateNavVar(); equalizeHeader(); setTimeout(equalizeHeader,300); });
+      window.addEventListener('resize', ()=>{ document.querySelector('.header-left.card').style.minHeight = ''; setTimeout(()=>{ updateNavVar(); equalizeHeader(); },120); });
+
+    })();
+  </script>
+</body>
+</html>
